@@ -17,9 +17,9 @@ const port = 3000;
 const OpenAI = require("openai");
 require("dotenv").config();
 console.log("OPENAI key loaded:", !!process.env.OPENAI_API_KEY);
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
+const openai = process.env.OPENAI_API_KEY
+    ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+    : null;
 
 app.use(express.json({ limit: "50mb" }));
 
